@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Flowers</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="breadcrumbs"><a href="../../index.html">Home</a> › <span class="current">Flowers</span></nav>
+<div class="container">
+<aside class="sidebar">
+<h3>Navigation</h3>
+<ul class="nav-tree">
+<li><a href="../../index.html">📁 Home</a></li><ul class="nav-subtree"><li><a href="../Climbing/index.html">📁 Climbing</a></li><li class="current">📁 Flowers</li><li><a href="../Frogs/index.html">📁 Frogs</a></li><li><a href="../Landscapes/index.html">📁 Landscapes</a></li><li><a href="../Sunsets/index.html">📁 Sunsets</a></li></ul></ul>
+</aside>
+<main class="content">
+<h1>Gallery: Flowers</h1>
+<div class="gallery">
+<div class="gallery-item"><img src="flower-7909902_1280.jpg" onclick="openLightbox(0)" alt="flower-7909902_1280.jpg" title="flower-7909902_1280.jpg"></div>
+<div class="gallery-item"><img src="rose-7698947_1280.jpg" onclick="openLightbox(1)" alt="rose-7698947_1280.jpg" title="rose-7698947_1280.jpg"></div>
+<div class="gallery-item"><img src="crocus-2139773_1280.jpg" onclick="openLightbox(2)" alt="crocus-2139773_1280.jpg" title="crocus-2139773_1280.jpg"></div>
+<div class="gallery-item"><img src="bee-8200040_1280.jpg" onclick="openLightbox(3)" alt="bee-8200040_1280.jpg" title="bee-8200040_1280.jpg"></div>
+<div class="gallery-item"><img src="cosmos-flower-1712177_1280.jpg" onclick="openLightbox(4)" alt="cosmos-flower-1712177_1280.jpg" title="cosmos-flower-1712177_1280.jpg"></div>
+<div class="gallery-item"><img src="bouquet-168831_1280.jpg" onclick="openLightbox(5)" alt="bouquet-168831_1280.jpg" title="bouquet-168831_1280.jpg"></div>
+<div class="gallery-item"><img src="verbena-7504222_1280.jpg" onclick="openLightbox(6)" alt="verbena-7504222_1280.jpg" title="verbena-7504222_1280.jpg"></div>
+</div>
+<script>window.mediaList = [{"path": "../../large/Flowers/flower-7909902_1280.jpg", "caption": "", "type": "image", "filename": "flower-7909902_1280.jpg"}, {"path": "../../large/Flowers/rose-7698947_1280.jpg", "caption": "", "type": "image", "filename": "rose-7698947_1280.jpg"}, {"path": "../../large/Flowers/crocus-2139773_1280.jpg", "caption": "", "type": "image", "filename": "crocus-2139773_1280.jpg"}, {"path": "../../large/Flowers/bee-8200040_1280.jpg", "caption": "", "type": "image", "filename": "bee-8200040_1280.jpg"}, {"path": "../../large/Flowers/cosmos-flower-1712177_1280.jpg", "caption": "", "type": "image", "filename": "cosmos-flower-1712177_1280.jpg"}, {"path": "../../large/Flowers/bouquet-168831_1280.jpg", "caption": "", "type": "image", "filename": "bouquet-168831_1280.jpg"}, {"path": "../../large/Flowers/verbena-7504222_1280.jpg", "caption": "", "type": "image", "filename": "verbena-7504222_1280.jpg"}];</script>
+<div id="lightbox" style="display:none">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <span class="prev" onclick="prevMedia()">&#8249;</span>
+        <div id="lightbox-content">
+            <img id="lightbox-img" src="" style="display:none">
+            <video id="lightbox-video" controls style="display:none"></video>
+        </div>
+        <div id="lightbox-caption"></div>
+        <span class="next" onclick="nextMedia()">&#8250;</span>
+    </div>
+<script>
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+        currentIndex = idx;
+        const item = window.mediaList[idx];
+        const img = document.getElementById("lightbox-img");
+        const vid = document.getElementById("lightbox-video");
+
+        if (item.type === "image") {
+            img.style.display = "block";
+            vid.style.display = "none";
+            vid.pause();
+            img.src = item.path;
+        } else {
+            img.style.display = "none";
+            vid.style.display = "block";
+            vid.src = item.path;
+        }
+
+                    document.getElementById("lightbox-caption").innerText = item.caption || item.filename || "";
+        document.getElementById("lightbox").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+        document.body.style.overflow = "";
+
+        const vid = document.getElementById("lightbox-video");
+        vid.pause();
+        vid.src = "";
+    }
+
+    function nextMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex + 1) % window.mediaList.length);
+        }
+    }
+
+    function prevMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex - 1 + window.mediaList.length) % window.mediaList.length);
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (document.getElementById("lightbox").style.display === "block") {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextMedia();
+            } else if (e.key === 'ArrowLeft') {
+                prevMedia();
+            }
+        }
+    });
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+    </script>
+</div>
+</main>
+</div>
+</body>
+</html>

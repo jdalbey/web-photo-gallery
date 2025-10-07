@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Climbing</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="breadcrumbs"><a href="../../index.html">Home</a> › <span class="current">Climbing</span></nav>
+<div class="container">
+<aside class="sidebar">
+<h3>Navigation</h3>
+<ul class="nav-tree">
+<li><a href="../../index.html">📁 Home</a></li><ul class="nav-subtree"><li class="current">📁 Climbing</li><li><a href="../Flowers/index.html">📁 Flowers</a></li><li><a href="../Frogs/index.html">📁 Frogs</a></li><li><a href="../Landscapes/index.html">📁 Landscapes</a></li><li><a href="../Sunsets/index.html">📁 Sunsets</a></li></ul></ul>
+</aside>
+<main class="content">
+<h1>Gallery: Climbing</h1>
+<div class="gallery">
+<div class="gallery-item"><img src="SouthPillar_p4.jpeg" onclick="openLightbox(0)" alt="SouthPillar_p4.jpeg" title="South Pillar, pitch 4."></div>
+<div class="gallery-item"><img src="ibex-9763232_1280.jpg" onclick="openLightbox(1)" alt="ibex-9763232_1280.jpg" title="Ibex are amazing climbers"></div>
+<div class="gallery-item"><img src="via-ferrata-4423715_1280.jpg" onclick="openLightbox(2)" alt="via-ferrata-4423715_1280.jpg" title="Via Ferrata, it's not really climbing, but hey, it's fun."></div>
+<div class="gallery-item"><img src="climb-1366823_1280.jpg" onclick="openLightbox(3)" alt="climb-1366823_1280.jpg" title="climb-1366823_1280.jpg"></div>
+<div class="gallery-item"><img src="climb-1669122_1280.jpg" onclick="openLightbox(4)" alt="climb-1669122_1280.jpg" title="climb-1669122_1280.jpg"></div>
+<div class="gallery-item"><img src="climber-226804_1280.jpg" onclick="openLightbox(5)" alt="climber-226804_1280.jpg" title="climber-226804_1280.jpg"></div>
+<div class="gallery-item"><img src="climber-25262_1280.jpg" onclick="openLightbox(6)" alt="climber-25262_1280.jpg" title="climber-25262_1280.jpg"></div>
+<div class="gallery-item"><img src="climbing-7727198_1280.jpg" onclick="openLightbox(7)" alt="climbing-7727198_1280.jpg" title="climbing-7727198_1280.jpg"></div>
+<div class="gallery-item"><img src="escalation-1173552_1280.jpg" onclick="openLightbox(8)" alt="escalation-1173552_1280.jpg" title="escalation-1173552_1280.jpg"></div>
+<div class="gallery-item"><img src="rock-climbing-2264698_1280.jpg" onclick="openLightbox(9)" alt="rock-climbing-2264698_1280.jpg" title="rock-climbing-2264698_1280.jpg"></div>
+<div class="gallery-item"><img src="rock-climbing-403490_1280.jpg" onclick="openLightbox(10)" alt="rock-climbing-403490_1280.jpg" title="rock-climbing-403490_1280.jpg"></div>
+<div class="gallery-item"><img src="green biner.jpg" onclick="openLightbox(11)" alt="green biner.jpg" title="green biner.jpg"></div>
+</div>
+<script>window.mediaList = [{"path": "../../large/Climbing/SouthPillar_p4.jpeg", "caption": "South Pillar, pitch 4.", "type": "image", "filename": "SouthPillar_p4.jpeg"}, {"path": "../../large/Climbing/ibex-9763232_1280.jpg", "caption": "Ibex are amazing climbers", "type": "image", "filename": "ibex-9763232_1280.jpg"}, {"path": "../../large/Climbing/via-ferrata-4423715_1280.jpg", "caption": "Via Ferrata, it's not really climbing, but hey, it's fun.", "type": "image", "filename": "via-ferrata-4423715_1280.jpg"}, {"path": "../../large/Climbing/climb-1366823_1280.jpg", "caption": "", "type": "image", "filename": "climb-1366823_1280.jpg"}, {"path": "../../large/Climbing/climb-1669122_1280.jpg", "caption": "", "type": "image", "filename": "climb-1669122_1280.jpg"}, {"path": "../../large/Climbing/climber-226804_1280.jpg", "caption": "", "type": "image", "filename": "climber-226804_1280.jpg"}, {"path": "../../large/Climbing/climber-25262_1280.jpg", "caption": "", "type": "image", "filename": "climber-25262_1280.jpg"}, {"path": "../../large/Climbing/climbing-7727198_1280.jpg", "caption": "", "type": "image", "filename": "climbing-7727198_1280.jpg"}, {"path": "../../large/Climbing/escalation-1173552_1280.jpg", "caption": "", "type": "image", "filename": "escalation-1173552_1280.jpg"}, {"path": "../../large/Climbing/rock-climbing-2264698_1280.jpg", "caption": "", "type": "image", "filename": "rock-climbing-2264698_1280.jpg"}, {"path": "../../large/Climbing/rock-climbing-403490_1280.jpg", "caption": "", "type": "image", "filename": "rock-climbing-403490_1280.jpg"}, {"path": "../../large/Climbing/green biner.jpg", "caption": "", "type": "image", "filename": "green biner.jpg"}];</script>
+<div id="lightbox" style="display:none">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <span class="prev" onclick="prevMedia()">&#8249;</span>
+        <div id="lightbox-content">
+            <img id="lightbox-img" src="" style="display:none">
+            <video id="lightbox-video" controls style="display:none"></video>
+        </div>
+        <div id="lightbox-caption"></div>
+        <span class="next" onclick="nextMedia()">&#8250;</span>
+    </div>
+<script>
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+        currentIndex = idx;
+        const item = window.mediaList[idx];
+        const img = document.getElementById("lightbox-img");
+        const vid = document.getElementById("lightbox-video");
+
+        if (item.type === "image") {
+            img.style.display = "block";
+            vid.style.display = "none";
+            vid.pause();
+            img.src = item.path;
+        } else {
+            img.style.display = "none";
+            vid.style.display = "block";
+            vid.src = item.path;
+        }
+
+                    document.getElementById("lightbox-caption").innerText = item.caption || item.filename || "";
+        document.getElementById("lightbox").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+        document.body.style.overflow = "";
+
+        const vid = document.getElementById("lightbox-video");
+        vid.pause();
+        vid.src = "";
+    }
+
+    function nextMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex + 1) % window.mediaList.length);
+        }
+    }
+
+    function prevMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex - 1 + window.mediaList.length) % window.mediaList.length);
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (document.getElementById("lightbox").style.display === "block") {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextMedia();
+            } else if (e.key === 'ArrowLeft') {
+                prevMedia();
+            }
+        }
+    });
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+    </script>
+</div>
+</main>
+</div>
+</body>
+</html>

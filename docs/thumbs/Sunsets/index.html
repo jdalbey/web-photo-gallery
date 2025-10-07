@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Sunsets</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="breadcrumbs"><a href="../../index.html">Home</a> › <span class="current">Sunsets</span></nav>
+<div class="container">
+<aside class="sidebar">
+<h3>Navigation</h3>
+<ul class="nav-tree">
+<li><a href="../../index.html">📁 Home</a></li><ul class="nav-subtree"><li><a href="../Climbing/index.html">📁 Climbing</a></li><li><a href="../Flowers/index.html">📁 Flowers</a></li><li><a href="../Frogs/index.html">📁 Frogs</a></li><li><a href="../Landscapes/index.html">📁 Landscapes</a></li><li class="current">📁 Sunsets</li></ul></ul>
+</aside>
+<main class="content">
+<h1>Gallery: Sunsets</h1>
+<div class="gallery">
+<div class="gallery-item"><img src="sunset-1373171_1280.jpg" onclick="openLightbox(0)" alt="sunset-1373171_1280.jpg" title="sunset-1373171_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-5383043_1280.jpg" onclick="openLightbox(1)" alt="sunset-5383043_1280.jpg" title="sunset-5383043_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-914148_1280.jpg" onclick="openLightbox(2)" alt="sunset-914148_1280.jpg" title="sunset-914148_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-1651878_1280.jpg" onclick="openLightbox(3)" alt="sunset-1651878_1280.jpg" title="sunset-1651878_1280.jpg"></div>
+<div class="gallery-item"><img src="mountains-100367_1280.jpg" onclick="openLightbox(4)" alt="mountains-100367_1280.jpg" title="mountains-100367_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-8331285_1280.jpg" onclick="openLightbox(5)" alt="sunset-8331285_1280.jpg" title="sunset-8331285_1280.jpg"></div>
+<div class="gallery-item"><img src="sea-7064686_1280.jpg" onclick="openLightbox(6)" alt="sea-7064686_1280.jpg" title="sea-7064686_1280.jpg"></div>
+<div class="gallery-item"><img src="sun-209495_1280.jpg" onclick="openLightbox(7)" alt="sun-209495_1280.jpg" title="sun-209495_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-7504891_1280.jpg" onclick="openLightbox(8)" alt="sunset-7504891_1280.jpg" title="sunset-7504891_1280.jpg"></div>
+<div class="gallery-item"><img src="mountains-440520_1280.jpg" onclick="openLightbox(9)" alt="mountains-440520_1280.jpg" title="mountains-440520_1280.jpg"></div>
+<div class="gallery-item"><img src="mountains-5946500_1280.jpg" onclick="openLightbox(10)" alt="mountains-5946500_1280.jpg" title="mountains-5946500_1280.jpg"></div>
+<div class="gallery-item"><img src="sunset-4086848_1280.jpg" onclick="openLightbox(11)" alt="sunset-4086848_1280.jpg" title="sunset-4086848_1280.jpg"></div>
+</div>
+<script>window.mediaList = [{"path": "../../large/Sunsets/sunset-1373171_1280.jpg", "caption": "", "type": "image", "filename": "sunset-1373171_1280.jpg"}, {"path": "../../large/Sunsets/sunset-5383043_1280.jpg", "caption": "", "type": "image", "filename": "sunset-5383043_1280.jpg"}, {"path": "../../large/Sunsets/sunset-914148_1280.jpg", "caption": "", "type": "image", "filename": "sunset-914148_1280.jpg"}, {"path": "../../large/Sunsets/sunset-1651878_1280.jpg", "caption": "", "type": "image", "filename": "sunset-1651878_1280.jpg"}, {"path": "../../large/Sunsets/mountains-100367_1280.jpg", "caption": "", "type": "image", "filename": "mountains-100367_1280.jpg"}, {"path": "../../large/Sunsets/sunset-8331285_1280.jpg", "caption": "", "type": "image", "filename": "sunset-8331285_1280.jpg"}, {"path": "../../large/Sunsets/sea-7064686_1280.jpg", "caption": "", "type": "image", "filename": "sea-7064686_1280.jpg"}, {"path": "../../large/Sunsets/sun-209495_1280.jpg", "caption": "", "type": "image", "filename": "sun-209495_1280.jpg"}, {"path": "../../large/Sunsets/sunset-7504891_1280.jpg", "caption": "", "type": "image", "filename": "sunset-7504891_1280.jpg"}, {"path": "../../large/Sunsets/mountains-440520_1280.jpg", "caption": "", "type": "image", "filename": "mountains-440520_1280.jpg"}, {"path": "../../large/Sunsets/mountains-5946500_1280.jpg", "caption": "", "type": "image", "filename": "mountains-5946500_1280.jpg"}, {"path": "../../large/Sunsets/sunset-4086848_1280.jpg", "caption": "", "type": "image", "filename": "sunset-4086848_1280.jpg"}];</script>
+<div id="lightbox" style="display:none">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <span class="prev" onclick="prevMedia()">&#8249;</span>
+        <div id="lightbox-content">
+            <img id="lightbox-img" src="" style="display:none">
+            <video id="lightbox-video" controls style="display:none"></video>
+        </div>
+        <div id="lightbox-caption"></div>
+        <span class="next" onclick="nextMedia()">&#8250;</span>
+    </div>
+<script>
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+        currentIndex = idx;
+        const item = window.mediaList[idx];
+        const img = document.getElementById("lightbox-img");
+        const vid = document.getElementById("lightbox-video");
+
+        if (item.type === "image") {
+            img.style.display = "block";
+            vid.style.display = "none";
+            vid.pause();
+            img.src = item.path;
+        } else {
+            img.style.display = "none";
+            vid.style.display = "block";
+            vid.src = item.path;
+        }
+
+                    document.getElementById("lightbox-caption").innerText = item.caption || item.filename || "";
+        document.getElementById("lightbox").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+        document.body.style.overflow = "";
+
+        const vid = document.getElementById("lightbox-video");
+        vid.pause();
+        vid.src = "";
+    }
+
+    function nextMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex + 1) % window.mediaList.length);
+        }
+    }
+
+    function prevMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex - 1 + window.mediaList.length) % window.mediaList.length);
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (document.getElementById("lightbox").style.display === "block") {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextMedia();
+            } else if (e.key === 'ArrowLeft') {
+                prevMedia();
+            }
+        }
+    });
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+    </script>
+</div>
+</main>
+</div>
+</body>
+</html>

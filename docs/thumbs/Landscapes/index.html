@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Landscapes</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="breadcrumbs"><a href="../../index.html">Home</a> › <span class="current">Landscapes</span></nav>
+<div class="container">
+<aside class="sidebar">
+<h3>Navigation</h3>
+<ul class="nav-tree">
+<li><a href="../../index.html">📁 Home</a></li><ul class="nav-subtree"><li><a href="../Climbing/index.html">📁 Climbing</a></li><li><a href="../Flowers/index.html">📁 Flowers</a></li><li><a href="../Frogs/index.html">📁 Frogs</a></li><li class="current">📁 Landscapes</li><li><a href="../Sunsets/index.html">📁 Sunsets</a></li></ul></ul>
+</aside>
+<main class="content">
+<h1>Gallery: Landscapes</h1>
+<div class="gallery">
+<div class="gallery-item"><img src="usa-1719987_1280.jpg" onclick="openLightbox(0)" alt="usa-1719987_1280.jpg" title="Half Dome viewed from Olmsted Point"></div>
+<div class="gallery-item"><img src="clouds-284688_1280.jpg" onclick="openLightbox(1)" alt="clouds-284688_1280.jpg" title="Sunset clouds"></div>
+<div class="gallery-item"><img src="hill-5324149_1280.jpg" onclick="openLightbox(2)" alt="hill-5324149_1280.jpg" title="Artistic tree composition"></div>
+<div class="gallery-item"><img src="landscape-7373484_1280.jpg" onclick="openLightbox(3)" alt="landscape-7373484_1280.jpg" title="Obligatory rainbow"></div>
+<div class="gallery-item"><img src="bachalpsee-7572681_1280.jpg" onclick="openLightbox(4)" alt="bachalpsee-7572681_1280.jpg" title="bachalpsee-7572681_1280.jpg"></div>
+<div class="gallery-item"><img src="iceland-5104369_1280.jpg" onclick="openLightbox(5)" alt="iceland-5104369_1280.jpg" title="iceland-5104369_1280.jpg"></div>
+<div class="gallery-item"><img src="mountain-6815304_1280.jpg" onclick="openLightbox(6)" alt="mountain-6815304_1280.jpg" title="mountain-6815304_1280.jpg"></div>
+<div class="gallery-item"><img src="water-343146_1280.jpg" onclick="openLightbox(7)" alt="water-343146_1280.jpg" title="water-343146_1280.jpg"></div>
+<div class="gallery-item"><img src="water-6579313_1280.jpg" onclick="openLightbox(8)" alt="water-6579313_1280.jpg" title="water-6579313_1280.jpg"></div>
+<div class="gallery-item"><img src="yosemite-2723000_1280.jpg" onclick="openLightbox(9)" alt="yosemite-2723000_1280.jpg" title="yosemite-2723000_1280.jpg"></div>
+</div>
+<script>window.mediaList = [{"path": "../../large/Landscapes/usa-1719987_1280.jpg", "caption": "Half Dome viewed from Olmsted Point", "type": "image", "filename": "usa-1719987_1280.jpg"}, {"path": "../../large/Landscapes/clouds-284688_1280.jpg", "caption": "Sunset clouds", "type": "image", "filename": "clouds-284688_1280.jpg"}, {"path": "../../large/Landscapes/hill-5324149_1280.jpg", "caption": "Artistic tree composition", "type": "image", "filename": "hill-5324149_1280.jpg"}, {"path": "../../large/Landscapes/landscape-7373484_1280.jpg", "caption": "Obligatory rainbow", "type": "image", "filename": "landscape-7373484_1280.jpg"}, {"path": "../../large/Landscapes/bachalpsee-7572681_1280.jpg", "caption": "", "type": "image", "filename": "bachalpsee-7572681_1280.jpg"}, {"path": "../../large/Landscapes/iceland-5104369_1280.jpg", "caption": "", "type": "image", "filename": "iceland-5104369_1280.jpg"}, {"path": "../../large/Landscapes/mountain-6815304_1280.jpg", "caption": "", "type": "image", "filename": "mountain-6815304_1280.jpg"}, {"path": "../../large/Landscapes/water-343146_1280.jpg", "caption": "", "type": "image", "filename": "water-343146_1280.jpg"}, {"path": "../../large/Landscapes/water-6579313_1280.jpg", "caption": "", "type": "image", "filename": "water-6579313_1280.jpg"}, {"path": "../../large/Landscapes/yosemite-2723000_1280.jpg", "caption": "", "type": "image", "filename": "yosemite-2723000_1280.jpg"}];</script>
+<div id="lightbox" style="display:none">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <span class="prev" onclick="prevMedia()">&#8249;</span>
+        <div id="lightbox-content">
+            <img id="lightbox-img" src="" style="display:none">
+            <video id="lightbox-video" controls style="display:none"></video>
+        </div>
+        <div id="lightbox-caption"></div>
+        <span class="next" onclick="nextMedia()">&#8250;</span>
+    </div>
+<script>
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+        currentIndex = idx;
+        const item = window.mediaList[idx];
+        const img = document.getElementById("lightbox-img");
+        const vid = document.getElementById("lightbox-video");
+
+        if (item.type === "image") {
+            img.style.display = "block";
+            vid.style.display = "none";
+            vid.pause();
+            img.src = item.path;
+        } else {
+            img.style.display = "none";
+            vid.style.display = "block";
+            vid.src = item.path;
+        }
+
+                    document.getElementById("lightbox-caption").innerText = item.caption || item.filename || "";
+        document.getElementById("lightbox").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+        document.body.style.overflow = "";
+
+        const vid = document.getElementById("lightbox-video");
+        vid.pause();
+        vid.src = "";
+    }
+
+    function nextMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex + 1) % window.mediaList.length);
+        }
+    }
+
+    function prevMedia() {
+        if (window.mediaList && window.mediaList.length > 0) {
+            openLightbox((currentIndex - 1 + window.mediaList.length) % window.mediaList.length);
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (document.getElementById("lightbox").style.display === "block") {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextMedia();
+            } else if (e.key === 'ArrowLeft') {
+                prevMedia();
+            }
+        }
+    });
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target === this) closeLightbox();
+    };
+    </script>
+</div>
+</main>
+</div>
+</body>
+</html>
